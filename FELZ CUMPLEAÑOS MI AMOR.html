@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190913">
+<title>Feliz cumpleaños, Amor ♥</title>
+
+<style>
+:root {
+  --bg:#190913;
+  --wine:#3a1027;
+  --pink:#ff5486;
+  --gold:#ffd987;
+  --paper:#fffaf5;
+  --ink:#402331;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:white;
+  background:
+    radial-gradient(ellipse at 50% 0%,#59203c 0%,transparent 55%),
+    linear-gradient(160deg,#250d1b,#10060d 80%);
+}
+
+button { font:inherit; }
+
+#particles,.balloons {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+
+.container {
+  position:relative;
+  z-index:5;
+  width:min(100% - 30px,480px);
+  margin:auto;
+  padding:30px 0 45px;
+}
+
+.intro {
+  transition:opacity .45s ease,transform .45s ease;
+}
+
+.intro.leaving {
+  opacity:0;
+  transform:translateY(-16px);
+  pointer-events:none;
+}
+
+.hero {
+  text-align:center;
+  animation:appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(15px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.photo {
+  position:relative;
+  width:150px;
+  height:150px;
+  margin:15px auto 20px;
+  padding:5px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--pink),#fff0c2);
+  box-shadow:0 0 25px #ff548655,0 0 55px #ff548622;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  border:4px solid #260e1c;
+  border-radius:50%;
+}
+
+.crown {
+  position:absolute;
+  top:-24px;
+  left:50%;
+  transform:translateX(-50%) rotate(-8deg);
+  font-size:30px;
+  filter:drop-shadow(0 3px 5px #0007);
+}
+
+.tag {
+  display:inline-block;
+  padding:7px 16px;
+  border:1px solid #ffd98788;
+  border-radius:30px;
+  color:var(--gold);
+  background:#ffffff0b;
+  font:700 10px Arial,sans-serif;
+  letter-spacing:1.5px;
+}
+
+h1 {
+  margin:16px 0 9px;
+  font-size:clamp(29px,8vw,38px);
+  line-height:1.13;
+  background:linear-gradient(90deg,#fff,var(--gold),#ff91b3);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle {
+  color:#e8c8d4;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.ornament {
+  text-align:center;
+  margin:18px 0;
+  color:var(--gold);
+  letter-spacing:8px;
+}
+
+/* TORTA */
+
+.cake-card {
+  margin:22px 0 20px;
+  padding:20px 12px;
+  text-align:center;
+  background:linear-gradient(145deg,#40152c,#230c1a);
+  border:1px solid #ffd98755;
+  border-radius:22px;
+  box-shadow:0 12px 35px #0005;
+  cursor:pointer;
+  transition:transform .2s;
+}
+
+.cake-card:active { transform:scale(.985); }
+
+.cake-stage {
+  height:140px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.candle {
+  position:relative;
+  width:13px;
+  height:31px;
+  background:repeating-linear-gradient(
+    45deg,#fff 0 5px,#ff5486 5px 10px
+  );
+  border-radius:4px 4px 0 0;
+  z-index:2;
+}
+
+.flame {
+  position:absolute;
+  top:-22px;
+  left:50%;
+  width:16px;
+  height:21px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(
+    circle at 50% 70%,#fff 5%,#ffe17d 40%,#ff7000 100%
+  );
+  box-shadow:0 0 16px #ffb52e;
+  animation:flicker .2s infinite alternate;
+  transition:opacity .25s,transform .25s;
+}
+
+.flame.off {
+  opacity:0;
+  transform:translateX(-50%) scale(0);
+  animation:none;
+}
+
+@keyframes flicker {
+  to { transform:translateX(-50%) rotate(5deg) scale(1.1); }
+}
+
+.cake-top {
+  width:115px;
+  height:33px;
+  border-radius:12px 12px 4px 4px;
+  background:linear-gradient(#ff91b3,#df3d70);
+  box-shadow:inset 0 5px #ffe6ee;
+  display:grid;
+  place-items:center;
+  font:bold 20px Arial;
+}
+
+.cake-bottom {
+  width:148px;
+  height:37px;
+  border-radius:8px 8px 13px 13px;
+  background:linear-gradient(#ff6794,#a92350);
+  box-shadow:inset 0 5px var(--gold);
+  display:grid;
+  place-items:center;
+  font:bold 11px Arial;
+  letter-spacing:3px;
+}
+
+.plate {
+  width:170px;
+  height:7px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#bca7af,#fff,#bca7af);
+}
+
+.cake-status {
+  margin-top:13px;
+  color:var(--gold);
+  font:bold 13px Arial;
+}
+
+.cake-sub {
+  margin-top:6px;
+  color:#d9b7c5;
+  font:12px Arial;
+}
+
+/* SOBRE */
+
+.envelope-section { margin:22px 0 10px; }
+
+.envelope-wrapper {
+  cursor:pointer;
+  perspective:1000px;
+}
+
+.envelope {
+  height:190px;
+  position:relative;
+  border-radius:17px;
+  background:linear-gradient(145deg,#d83767,#79132f);
+  box-shadow:0 15px 35px #0006;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  transition:transform .25s;
+}
+
+.envelope:active { transform:scale(.985); }
+
+.flap {
+  position:absolute;
+  inset:0 0 auto;
+  height:112px;
+  background:linear-gradient(145deg,#ff638b,#b91e4d);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  z-index:3;
+}
+
+.envelope.open .flap {
+  transform:rotateX(180deg);
+}
+
+.pocket {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#e23b6b,#8b1435);
+  clip-path:polygon(0 37%,50% 74%,100% 37%,100% 100%,0 100%);
+  z-index:4;
+}
+
+.seal {
+  position:relative;
+  z-index:5;
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff2bd,var(--gold),#bc831f);
+  color:#8a183c;
+  font-size:28px;
+  box-shadow:0 5px 15px #0006;
+}
+
+.hint {
+  text-align:center;
+  color:var(--gold);
+  margin-top:12px;
+  font:600 13px Arial;
+}
+
+.intro-footer {
+  text-align:center;
+  padding:22px 8px 0;
+  color:#c9a9b7;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.intro-footer span { color:var(--gold); }
+
+/* CARTA */
+
+.letter {
+  display:none;
+  opacity:0;
+  transform:translateY(18px);
+  width:100%;
+  background:var(--paper);
+  color:var(--ink);
+  padding:23px 19px 22px;
+  border:2px solid #e7c58a;
+  border-radius:18px;
+  box-shadow:0 20px 60px #0008;
+}
+
+.letter.visible {
+  display:block;
+  animation:letterIn .55s ease forwards;
+}
+
+@keyframes letterIn {
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.letter-header {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px dashed #d9b8c3;
+  color:#92516a;
+  font:12px Arial;
+}
+
+.polaroid {
+  width:165px;
+  margin:21px auto;
+  padding:8px 8px 15px;
+  background:#fff;
+  box-shadow:0 7px 20px #38172720;
+  transform:rotate(-1.5deg);
+  text-align:center;
+}
+
+.polaroid img {
+  width:100%;
+  height:175px;
+  display:block;
+  object-fit:cover;
+  object-position:center top;
+}
+
+.polaroid span {
+  display:block;
+  margin-top:9px;
+  color:#a61c46;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.letter-title {
+  text-align:center;
+  color:#a51e4a;
+  font-size:23px;
+  margin:5px 0 17px;
+}
+
+.letter-text {
+  font-size:14px;
+  line-height:1.85;
+  text-align:justify;
+}
+
+.letter-text p { margin-bottom:14px; }
+
+.heart-divider {
+  text-align:center;
+  color:#c23d69;
+  font-size:21px;
+  margin:17px 0;
+}
+
+.signature {
+  text-align:center;
+  color:#a51e4a;
+  font-size:16px;
+  font-weight:bold;
+  line-height:1.8;
+}
+
+/* VIDEO */
+
+.video-block {
+  border-top:1px dashed #d9b8c3;
+  margin-top:22px;
+  padding-top:18px;
+}
+
+.video-title {
+  text-align:center;
+  color:#842044;
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.video-frame {
+  overflow:hidden;
+  border-radius:13px;
+  background:#12060c;
+  box-shadow:0 8px 20px #0002;
+}
+
+video {
+  display:block;
+  width:100%;
+  max-height:390px;
+  object-fit:contain;
+}
+
+.close-btn {
+  width:100%;
+  margin-top:21px;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(100deg,#45152d,#8c2147);
+  color:white;
+  font:700 14px Arial;
+  cursor:pointer;
+  box-shadow:0 5px 14px #54152d30;
+  transition:transform .2s,filter .2s;
+}
+
+.close-btn:active {
+  transform:scale(.98);
+  filter:brightness(1.15);
+}
+
+/* EFECTOS */
+
+.particle {
+  position:absolute;
+  bottom:-25px;
+  color:var(--gold);
+  opacity:0;
+  text-shadow:0 0 12px #ffabc3;
+  animation:rise linear forwards;
+}
+
+@keyframes rise {
+  10% { opacity:.75; }
+  90% { opacity:.6; }
+  100% {
+    transform:translateY(-110vh) rotate(180deg);
+    opacity:0;
+  }
+}
+
+.balloon {
+  position:absolute;
+  bottom:-100px;
+  width:38px;
+  height:48px;
+  border-radius:50%;
+  box-shadow:inset -6px -6px 10px #0003,inset 5px 5px 10px #fff5;
+  animation:floatUp linear forwards;
+}
+
+.balloon:after {
+  content:"";
+  position:absolute;
+  top:47px;
+  left:50%;
+  height:30px;
+  width:1px;
+  background:#ffffff55;
+}
+
+@keyframes floatUp {
+  0% { transform:translateY(0) rotate(-5deg);opacity:0; }
+  10% { opacity:.8; }
+  50% { transform:translateY(-55vh) rotate(5deg); }
+  100% { transform:translateY(-120vh) rotate(-5deg);opacity:0; }
+}
+
+@media(max-width:360px) {
+  .container { width:calc(100% - 22px); }
+  .letter { padding:19px 15px; }
+  .letter-text { font-size:13px; }
+  .photo { width:137px;height:137px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div class="balloons" id="balloons"></div>
+
+<main class="container">
+
+  <!-- PORTADA -->
+  <section class="intro" id="intro">
+
+    <header class="hero">
+
+      <div class="photo">
+        <div class="crown">👑</div>
+        <img src="FOTO/AMOR.png" alt="Lleri">
+      </div>
+
+      <span class="tag">UN DÍA MUY ESPECIAL · 20 AÑOS</span>
+
+      <h1>¡Feliz Cumpleaños,<br>Mi Amor!</h1>
+
+      <p class="subtitle">
+        Hoy es un día especial porque celebramos<br>
+        la vida de una persona maravillosa.
+      </p>
+
+      <div class="ornament">✦ ♥ ✦</div>
+
+    </header>
+
+    <!-- TORTITA -->
+    <section class="cake-card" id="cakeCard" onclick="blowCandle()">
+
+      <div class="cake-stage">
+
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+
+        <div class="cake-top">20</div>
+        <div class="cake-bottom">AÑOS</div>
+        <div class="plate"></div>
+
+      </div>
+
+      <p class="cake-status" id="cakeStatus">
+        🎂 Toca la tortita para apagar tu velita
+      </p>
+
+      <p class="cake-sub" id="cakeSub">
+        Pide un deseo antes de apagarla.
+      </p>
+
+    </section>
+
+    <!-- SOBRE -->
+    <section class="envelope-section">
+
+      <div class="envelope-wrapper" onclick="openLetter()">
+
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="seal">♥</div>
+          <div class="pocket"></div>
+        </div>
+
+        <p class="hint">
+          💌 Toca el sobre para descubrir tu sorpresa
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer class="intro-footer">
+      Un pequeño detalle preparado especialmente para ti.<br>
+      <span>Hecho con mucho cariño ♥</span>
+    </footer>
+
+  </section>
+
+  <!-- CARTA -->
+  <article class="letter" id="letter" aria-hidden="true">
+
+    <div class="letter-header">
+      <span>Para: <b>Lleri</b></span>
+      <span>Con cariño ♥</span>
+    </div>
+
+    <div class="polaroid">
+      <img src="FOTO/Captura de pantalla 2026-12-02 021418.png" alt="Lleri">
+      <span>Mi persona favorita ♥</span>
+    </div>
+
+    <h2 class="letter-title">Para ti, mi amor</h2>
+
+    <div class="letter-text">
+
+      <p>
+        Mi amor, hoy cumples 20 años y quería hacerte algo diferente, algo hecho
+  por mí con todo el cariño que siento por ti. Aunque nuestra relación empezó
+  hace poquito, el 24 de noviembre, en este tiempo cortito has logrado mover
+  muchas cosas dentro de mí y hacer que mis días se sientan distintos.
+      </p>
+
+      <p>
+        y por hacer que cualquier día se vuelva especial cuando estás
+  conmigo. A veces uno no necesita años para darse cuenta de cuándo alguien
+  vale la pena, y contigo me pasa eso desde el primer momento en que empezamos
+  a coincidir.
+      </p>
+
+      <p>
+        Deseo de corazón que la vida te regale siempre motivos
+  para sonreír y ser feliz, porque tienes una luz muy linda que merece brillar
+  todos los días.
+      </p>
+
+      <p>
+        También quiero decirte algo desde lo más sincero: a veces por el trabajo,
+  las ocupaciones y el ritmo del día a día ando ocupado o cansado, y te
+  agradezco un montón que me entiendas y tengas esa paciencia conmigo. Así como
+  yo te pido que me comprendas cuando ando metido en mis cosas, tú también  en todo lo que
+  vivas, porque de eso se trata, de acompañarnos de verdad, suave y sin
+  complicaciones mutuamente mi amor .
+      </p>
+
+      <p>
+        Cumplir 20 años es el inicio de una etapa súper bonita, llena de nuevas
+  experiencias y aprendizajes.  Que nunca te falten motivos para seguir
+  soñando y alcanzar todo lo que te propongas, y que en ese camino siempre te
+  rodee gente que te valore de verdad, incluyéndome a mí. 
+
+  Quiero
+  que sepas que este detalle fue preparado pensando en ti, porque mereces un
+  día tan bonito y especial como tú. ¡Feliz cumpleaños, mi amor! <3
+      </p>
+
+    </div>
+
+    <div class="heart-divider">♥ ✦ ♥</div>
+
+    <div class="signature">
+      ¡Feliz cumpleaños 20, mi amor!<br>
+      Con todo mi corazón, para ti. ♥
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-block">
+
+      <h2 class="video-title">
+        Un recuerdo especial para ti 🎬
+      </h2>
+
+      <p class="video-title" id="voiceStatus"
+         style="font-size:12px;font-weight:normal;margin:-4px 0 10px;color:#92516a">
+        Un recuerdo especial para ti ♥
+      </p>
+
+      <div class="video-frame">
+
+        <video id="birthdayVideo"
+               controls
+               playsinline
+               preload="metadata">
+
+          <source src="VIDEO/Leo Rizzi - Amapolas (Live Sessions).mp4" type="video/mp4">
+
+          Tu navegador no soporta este video.
+
+        </video>
+
+      </div>
+
+    </div>
+
+    <button class="close-btn" type="button" onclick="closeLetter()">
+      ♥ Cerrar carta y volver al inicio
+    </button>
+
+  </article>
+
+</main>
+
+<script>
+
+/* =====================================
+   SONIDOS DE APERTURA Y CIERRE
+===================================== */
+
+let audioContext;
+
+function playToneSequence(notes) {
+
+  try {
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) return;
+
+    audioContext = audioContext || new AudioCtx();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    notes.forEach(n => {
+
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = "sine";
+
+      osc.frequency.setValueAtTime(n.f, now + n.t);
+
+      gain.gain.setValueAtTime(0.0001, now + n.t);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.12,
+        now + n.t + 0.025
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + n.t + n.d
+      );
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.start(now + n.t);
+      osc.stop(now + n.t + n.d + 0.03);
+
+    });
+
+  } catch(e) {
+    console.log("Audio no disponible");
+  }
+
+}
+
+function playOpenSound() {
+
+  playToneSequence([
+    {f:523.25,t:0,d:.16},
+    {f:659.25,t:.12,d:.18},
+    {f:783.99,t:.25,d:.28}
+  ]);
+
+}
+
+function playCloseSound() {
+
+  playToneSequence([
+    {f:783.99,t:0,d:.14},
+    {f:659.25,t:.12,d:.16},
+    {f:523.25,t:.24,d:.25}
+  ]);
+
+}
+
+
+/* =====================================
+   PARTÍCULAS Y GLOBOS
+===================================== */
+
+const particles = document.getElementById("particles");
+
+function createParticle() {
+
+  if (particles.childElementCount >= 15) return;
+
+  const p = document.createElement("span");
+
+  p.className = "particle";
+  p.textContent = Math.random() > .5 ? "✦" : "♥";
+
+  p.style.left = Math.random() * 100 + "%";
+  p.style.fontSize = (9 + Math.random() * 11) + "px";
+
+  const d = 8 + Math.random() * 6;
+
+  p.style.animationDuration = d + "s";
+
+  particles.appendChild(p);
+
+  setTimeout(() => p.remove(), d * 1000);
+
+}
+
+for (let i = 0; i < 7; i++) {
+  setTimeout(createParticle, i * 500);
+}
+
+setInterval(createParticle, 1300);
+
+
+const balloonLayer = document.getElementById("balloons");
+
+const balloonColors = [
+  "radial-gradient(circle at 30% 30%,#ffb4c9,#ed326b)",
+  "radial-gradient(circle at 30% 30%,#fff0b7,#e7ad34)",
+  "radial-gradient(circle at 30% 30%,#fff,#e8b8cc)"
+];
+
+function spawnBalloon() {
+
+  if (balloonLayer.childElementCount >= 6) return;
+
+  const b = document.createElement("div");
+
+  b.className = "balloon";
+
+  const size = 33 + Math.random() * 15;
+
+  b.style.width = size + "px";
+  b.style.height = size * 1.2 + "px";
+
+  b.style.left = Math.random() * 95 + "%";
+
+  b.style.background =
+    balloonColors[Math.floor(Math.random() * balloonColors.length)];
+
+  const d = 11 + Math.random() * 5;
+
+  b.style.animationDuration = d + "s";
+
+  balloonLayer.appendChild(b);
+
+  setTimeout(() => b.remove(), d * 1000);
+
+}
+
+for (let i = 0; i < 3; i++) {
+  setTimeout(spawnBalloon, i * 700);
+}
+
+setInterval(spawnBalloon, 3200);
+
+
+/* =====================================
+   VOZ AL APAGAR LA VELA
+===================================== */
+
+let candleOff = false;
+
+function speakCandleGreeting() {
+
+  const message =
+    "¡Feliz cumpleaños, Mi Amor! Ahora abre tu carta y detalle. Toca el sobre para descubrir tu sorpresa.";
+
+  if (
+    !("speechSynthesis" in window) ||
+    !("SpeechSynthesisUtterance" in window)
+  ) {
+    return;
+  }
+
+  try {
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(message);
+
+    utterance.lang = "es-ES";
+    utterance.rate = 0.90;
+    utterance.pitch = 1.08;
+    utterance.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const spanishVoice = voices.find(v =>
+      /^es(-|_)/i.test(v.lang)
+    );
+
+    if (spanishVoice) {
+      utterance.voice = spanishVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+
+  } catch(error) {
+    console.log("La voz no está disponible en este dispositivo");
+  }
+
+}
+
+
+function blowCandle() {
+
+  if (candleOff) return;
+
+  candleOff = true;
+
+  document.getElementById("flame")
+    .classList.add("off");
+
+  document.getElementById("cakeStatus")
+    .textContent = "¡Deseo pedido! ♥";
+
+  document.getElementById("cakeSub")
+    .textContent = "¡Feliz cumpleaños, Lleri! Que se cumplan tus deseos.";
+
+  document.getElementById("cakeCard").style.cursor = "default";
+
+  speakCandleGreeting();
+
+}
+
+
+/* =====================================
+   ABRIR CARTA Y REPRODUCIR VIDEO
+===================================== */
+
+let changing = false;
+
+function openLetter() {
+
+  if (
+    changing ||
+    document.getElementById("letter").classList.contains("visible")
+  ) {
+    return;
+  }
+
+  changing = true;
+
+  playOpenSound();
+
+  const intro = document.getElementById("intro");
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+  const video = document.getElementById("birthdayVideo");
+  const voiceStatus = document.getElementById("voiceStatus");
+
+  envelope.classList.add("open");
+
+  intro.classList.add("leaving");
+
+  // Ocultar toda la portada.
+  intro.style.display = "none";
+
+  // Mostrar la carta desde arriba.
+  letter.style.display = "block";
+
+  letter.setAttribute("aria-hidden", "false");
+
+  window.scrollTo({
+    top:0,
+    behavior:"instant"
+  });
+
+  requestAnimationFrame(() => {
+    letter.classList.add("visible");
+  });
+
+  // Intentar reproducir el video con sonido.
+  if (video) {
+
+    video.muted = false;
+    video.currentTime = 0;
+
+    const playAttempt = video.play();
+
+    if (
+      playAttempt &&
+      typeof playAttempt.then === "function"
+    ) {
+
+      playAttempt.then(() => {
+
+        if (voiceStatus) {
+          voiceStatus.textContent = "♥ Un video especial para ti";
+        }
+
+      }).catch(() => {
+
+        // Alternativa si el navegador bloquea el sonido automático.
+        video.muted = true;
+
+        const mutedAttempt = video.play();
+
+        if (
+          mutedAttempt &&
+          typeof mutedAttempt.catch === "function"
+        ) {
+
+          mutedAttempt.catch(() => {
+
+            if (voiceStatus) {
+              voiceStatus.textContent =
+                "Toca reproducir para ver tu video especial ♥";
+            }
+
+          });
+
+        }
+
+        if (voiceStatus) {
+          voiceStatus.textContent =
+            "El video inició sin sonido por la configuración del navegador. Activa el audio en el reproductor.";
+        }
+
+      });
+
+    }
+
+  }
+
+  changing = false;
+
+}
+
+
+/* =====================================
+   CERRAR CARTA Y REGRESAR AL INICIO
+===================================== */
+
+function closeLetter() {
+
+  if (changing) return;
+
+  changing = true;
+
+  playCloseSound();
+
+  const letter = document.getElementById("letter");
+  const intro = document.getElementById("intro");
+  const video = document.getElementById("birthdayVideo");
+
+  // Detener cualquier voz en reproducción.
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  // Detener y reiniciar video.
+  video.pause();
+  video.currentTime = 0;
+  video.muted = false;
+
+  letter.classList.remove("visible");
+
+  letter.setAttribute("aria-hidden", "true");
+
+  setTimeout(() => {
+
+    letter.style.display = "none";
+
+    intro.style.display = "block";
+
+    intro.classList.remove("leaving");
+
+    document.getElementById("envelope")
+      .classList.remove("open");
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+    changing = false;
+
+  }, 350);
+
+}
+
+</script>
+
+</body>
+</html>
+```
