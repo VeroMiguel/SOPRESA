@@ -686,13 +686,19 @@ video {
         <video id="birthdayVideo"
                controls
                playsinline
-               preload="metadata">
+               preload="auto"
+               poster="FOTO/AMOR.png"
+               onerror="document.getElementById('videoFallback').style.display='block'">
 
-          <source src="VIDEO/Leo Rizzi - Amapolas (Live Sessions).mp4" type="video/mp4">
+          <source src="VIDEO/video.mp4" type="video/mp4">
 
           Tu navegador no soporta este video.
 
         </video>
+
+        <p id="videoFallback" style="display:none;padding:12px;text-align:center;font-size:13px;background:#fff">
+          <a href="VIDEO/video.mp4" target="_blank" style="color:#c0396b;font-weight:bold">Toca aquí para abrir el video ♥</a>
+        </p>
 
       </div>
 
